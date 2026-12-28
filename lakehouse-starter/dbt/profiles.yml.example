@@ -1,0 +1,12 @@
+# Copy to ~/.dbt/profiles.yml. Uses your gcloud login (gcloud auth application-default login).
+saudi_property:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: your-gcp-project-id
+      dataset: staging        # default; models set their own schema
+      location: US            # match the Terraform `location`
+      threads: 4
+      job_execution_timeout_seconds: 300

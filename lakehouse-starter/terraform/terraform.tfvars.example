@@ -1,0 +1,10 @@
+project_id = "your-sandbox-project-id"
+
+# Sandbox defaults: datasets only, 60-day table and partition expiry.
+# table_expiration_days = 60
+
+# Inside a Google Skills lab project only (needs billing):
+# enable_lab_resources  = true
+# table_expiration_days = null
+
+# location = "me-central2"   # keep data in Saudi Arabia (Dammam)

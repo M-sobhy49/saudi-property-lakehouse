@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Cleaned Parquet loaded by the Airflow DAG. Data from MOJ and REGA under the KSA Open Data License.
+    tables:
+      - name: moj_sales
+        description: Ministry of Justice sale records, one row per deed.
+      - name: rega_sales_indicators
+        description: REGA regional quarterly sales indicators.
+      - name: rega_rental_indicators
+        description: REGA regional rental indicators.

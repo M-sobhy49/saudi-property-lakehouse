@@ -1,0 +1,37 @@
+[project]
+name = "saudi-property-lakehouse"
+version = "0.1.0"
+description = "Saudi property lakehouse on GCP: Terraform, Airflow, dbt"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "google-cloud-storage>=2.16",
+    "google-cloud-bigquery>=3.20",
+    "hijridate>=2.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+dbt = ["dbt-bigquery>=1.9"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["ingestion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["ingestion"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["saudi_re"]

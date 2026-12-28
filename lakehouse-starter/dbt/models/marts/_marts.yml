@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: fct_price_per_sqm_region_quarter
+    description: Price per square metre by region and property class. Derived analysis, not official statistics.
+    columns:
+      - name: region
+        data_tests: [not_null]
+      - name: deals
+        data_tests: [not_null]

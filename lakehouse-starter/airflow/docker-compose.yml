@@ -1,0 +1,24 @@
+# Local Airflow for learning: one container running `airflow standalone`.
+# Not for production. The admin password is printed in the container log
+# (docker compose logs airflow | grep -i password).
+services:
+  airflow:
+    image: apache/airflow:3.4.1
+    command: standalone
+    ports:
+      - "8080:8080"
+    env_file:
+      - ../.env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      PYTHONPATH: /opt/airflow/ingestion
+      DATA_DIR: /opt/airflow/data
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/gcloud/application_default_credentials.json
+      # Fine for learning; bake these into a custom image later.
+      _PIP_ADDITIONAL_REQUIREMENTS: "google-cloud-storage google-cloud-bigquery pandas pyarrow hijridate"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ../ingestion:/opt/airflow/ingestion
+      - ../data:/opt/airflow/data
+      # On Windows, replace ${HOME}/.config/gcloud with %APPDATA%/gcloud
+      - ${HOME}/.config/gcloud:/opt/airflow/gcloud:ro

@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_moj_sales
+    columns:
+      - name: region
+        data_tests: [not_null]
+      - name: price_sar
+        data_tests: [not_null]
+      - name: area_sqm
+        data_tests: [not_null]
